@@ -161,4 +161,22 @@ firmware and operating systems interact, as well as
 the importance of investigating logs when troubleshooting
 technical issues.
 
+## Troubleshooting Evidence
 
+### 1. Storage Detection Error
+![SSD detection error](screenshots/01-storage-detection-error.jpg)
+
+### 2. NVMe Kernel Errors
+![Kernel logs](screenshots/02-kernel-logs.jpg)
+
+### 3. Applying the Installation Workaround
+![GRUB installation fix](screenshots/03-grub-installation-fix.jpg)
+
+### 4. Failed System Services
+![Failed services](screenshots/04-failed-system-services.jpg)
+
+### 5. Troubleshooting the Installed System
+![GRUB configuration](screenshots/05-installed-grub-before-fix.jpg)
+
+### 6. Successful Ubuntu Boot
+![Ubuntu login with ACPI warnings](screenshots/06-successful-boot-acpi-warnings.jpg)
