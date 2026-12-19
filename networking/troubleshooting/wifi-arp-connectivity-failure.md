@@ -31,7 +31,7 @@ I initially attempted to connect using SSH from Windows. One attempt incorrectly
 ssh eemansuhail@192.168.2.77
 ```
 
-<img src="screenshots/01-SSH-Connection-Timeout.png" width="700" alt="SSH connection timeout">
+![SSH connection timeout](../../Screenshots/01-SSH-Connection-Timeout.png)
 
 ### 2. Testing client-side network connectivity
 
@@ -45,7 +45,7 @@ Test-NetConnection 192.168.2.77 -Port 22
 
 Both ICMP and TCP tests failed. The client and server addresses were within the same IPv4 subnet, so I continued investigating on Ubuntu rather than changing SSH authentication settings.
 
-<img src="screenshots/02-Failed-TCP-Port-Test.png" width="700" alt="Failed ping and TCP port 22 tests">
+![Failed ping and TCP port 22 tests](../../Screenshots/02-Failed-TCP-Port-Test.png)
 
 ### 3. Verifying SSH, IP configuration and routing
 
@@ -62,7 +62,7 @@ The SSH service was active and listening on port 22. Its logs also showed succes
 
 This shifted the investigation away from SSH itself and toward local network connectivity.
 
-<img src="screenshots/03-SSH-Service-and-Gateway-Failure.jpg" width="700" alt="Running SSH service, routing configuration and failed gateway ping">
+![Running SSH service, routing configuration and failed gateway ping](../../Screenshots/03-SSH-Service-and-Gateway-Failure.jpg)
 
 ### 4. Inspecting the wireless connection
 
@@ -72,7 +72,7 @@ networkctl status wlp2s0
 
 The interface was reported as routable and configured, with an IPv4 address acquired through DHCP. However, the logs contained earlier `Lost carrier` and DHCP lease loss events followed by reconnection. This showed that the wireless connection had previously been interrupted, despite appearing connected during the investigation.
 
-<img src="screenshots/04-Wireless-Interface-and-DHCP.jpg" width="700" alt="Wireless interface configuration and connection history">
+![Wireless interface configuration and connection history](../../Screenshots/04-Wireless-Interface-and-DHCP.jpg)
 
 ### 5. Identifying the ARP resolution failure
 
@@ -90,7 +90,7 @@ ARP (Address Resolution Protocol) resolves local IPv4 addresses to MAC addresses
 
 This was direct evidence of a local network communication failure. It did not establish whether the underlying cause was the wireless driver, access point, power management, or another issue.
 
-<img src="screenshots/05-ARP-Resolution-Failure.jpg" width="700" alt="Gateway neighbour entry showing FAILED">
+![Gateway neighbour entry showing FAILED](../../Screenshots/05-ARP-Resolution-Failure.jpg)
 
 ## Resolution
 
@@ -104,7 +104,7 @@ ping -c 4 192.168.2.1
 
 After the interface came back up, the router responded to all four ICMP requests. Packet loss dropped from 100% to 0%, with an average response time of approximately 12.68 ms.
 
-<img src="screenshots/06-Wireless-Reset-and-Gateway-Recovery.jpg" width="700" alt="Wireless interface reset and successful gateway ping">
+![Wireless interface reset and successful gateway ping](../../Screenshots/06-Wireless-Reset-and-Gateway-Recovery.jpg)
 
 ## Verification
 
@@ -116,11 +116,11 @@ Test-NetConnection 192.168.2.77 -Port 22
 
 The result changed from `TcpTestSucceeded : False` to `TcpTestSucceeded : True`, confirming that port 22 was reachable again.
 
-<img src="screenshots/07-Successful-TCP-Port-Test.jpg" width="700" alt="Successful TCP port 22 test">
+![Successful TCP port 22 test](../../Screenshots/07-Successful-TCP-Port-Test.jpg)
 
 I also repeated the ping and SSH connection tests. All four client-side ping packets received responses, and SSH reached the password prompt. The screenshot verifies the connection and authentication prompt, not a completed authenticated shell session. I also checked and issued the SSH start command again during the recovery, although the service had already been running earlier.
 
-<img src="screenshots/08-SSH-Password-Prompt.jpg" width="700" alt="Successful ping and SSH password prompt">
+![Successful ping and SSH password prompt](../../Screenshots/08-SSH-Password-Prompt.jpg)
 
 | Test | Before | After |
 | --- | --- | --- |
