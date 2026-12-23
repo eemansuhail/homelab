@@ -164,19 +164,19 @@ technical issues.
 ## Troubleshooting Evidence
 
 ### 1. Storage Detection Error
-![SSD detection error](01-storage-detection-error.jpg)
+![SSD detection error](../../Screenshots/01-storage-detection-error.jpg)
 
 ### 2. NVMe Kernel Errors
-![Kernel logs](02-kernel-logs.jpg)
+![Kernel logs](../../Screenshots/02-kernel-logs.jpg)
 
 ### 3. Applying the Installation Workaround
-![GRUB installation fix](03-grub-installation-fix.jpg)
+![GRUB installation fix](../../Screenshots/03-grub-installation-fix.jpg)
 
 ### 4. Failed System Services
-![Failed services](04-failed-system-services.jpg)
+![Failed services](../../Screenshots/04-failed-system-services.jpg)
 
 ### 5. Troubleshooting the Installed System
-![GRUB configuration](05-installed-grub-before-fix.jpg)
+![GRUB configuration](../../Screenshots/05-installed-grub-before-fix.jpg)
 
 ### 6. Successful Ubuntu Boot
-![Ubuntu login with ACPI warnings](06-successful-boot-acpi-warnings.jpg)
+![Ubuntu login with ACPI warnings](../../Screenshots/06-successful-boot-acpi-warnings.jpg)
