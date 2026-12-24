@@ -1,20 +1,18 @@
 # Tailscale - Secure Remote Server Access
 
-**Date:** 24 December, 2026
-**Category:** Networking
+**Date:** 24 December, 2026  
 **Status:** Successfully configured
 
 ## Objective
 
 Setting up Tailscale so my server is accessible from anywhere outside of my local network.
-
-**The objective was to establish private remote access without exposing SSH or Cockpit directly to the public internet.**
+The objective was to establish private remote access without exposing SSH or Cockpit directly to the public internet.
 
 ## 1. Installation
 
 ### Commands Used for Installation
 
-![Tailscale installation](../../Screenshots/Pasted%20image%2020261224042819.png)
+![Tailscale installation](../Screenshots/tailscale-installation.png)
 
 This shows the script running in order to download Tailscale.
 
@@ -28,7 +26,11 @@ less tailscale-install.sh
 
 ## 2. Authentication
 
-![Tailscale authentication](../../Screenshots/Pasted%20image%2020261224043803.png)
+```bash
+sudo tailscale up
+```
+
+![Tailscale authentication](../Screenshots/tailscale-authentication.png)
 
 **Tailscale IPv4:** `SERVER_TAILSCALE_IP`
 
@@ -36,11 +38,19 @@ less tailscale-install.sh
 
 ### Pinging to Test Connectivity
 
-![Tailscale connectivity test](../../Screenshots/Pasted%20image%2020261224044717.png)
+```powershell
+tailscale ping SERVER_TAILSCALE_IP
+```
+
+![Tailscale connectivity test](../Screenshots/tailscale-connectivity-test.png)
 
 ### Successful Remote Login
 
-![Successful remote login](../../Screenshots/Pasted%20image%2020261224045012.png)
+```powershell
+ssh USER@SERVER_TAILSCALE_IP
+```
+
+![Successful remote SSH login](../Screenshots/tailscale-ssh-login.png)
 
 ## 4. Testing Cockpit Using Tailscale
 
@@ -48,7 +58,7 @@ less tailscale-install.sh
 https://SERVER_TAILSCALE_IP:9090/system
 ```
 
-![Cockpit access through Tailscale](../../Screenshots/Pasted%20image%2020261224045152.png)
+![Cockpit access through Tailscale](../Screenshots/tailscale-cockpit-access.png)
 
 Login is successful.
 
@@ -56,7 +66,7 @@ Login is successful.
 
 I finished adding my host laptop and phone as trusted devices connected to Tailscale.
 
-**I can now remotely access my Ubuntu server and its Cockpit management interface through my Tailscale network.**
+**I successfully accessed my Ubuntu server and its Cockpit management interface using the Tailscale network.** The screenshots verify connectivity over Tailscale.
 
 ## Skills Developed
 
